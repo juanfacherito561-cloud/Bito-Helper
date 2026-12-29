@@ -137,3 +137,4 @@ try {
 } catch (error) {
   console.warn('No se pudo restaurar el historial:', error);
 }
+
