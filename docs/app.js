@@ -98,7 +98,7 @@ chatForm.addEventListener('submit', async event => {
     try { localStorage.setItem('bito-chat-history', JSON.stringify(history.slice(-20))); } catch (_) {}
   } catch (error) {
     console.error('Bito AI error:', error);
-    statusBubble.textContent = 'No he podido cargar mi IA. Comprueba tu conexión e inténtalo de nuevo. La primera descarga puede tardar bastante.';
+    const detail = error && error.message ? error.message : String(error);\n    statusBubble.textContent = 'Error de Bito: ' + detail + ' (Abre la consola con Ctrl+Shift+J si necesitas más detalles).';
   } finally {
     busy = false;
     setInputEnabled(true);
